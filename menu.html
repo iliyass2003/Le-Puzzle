@@ -18,10 +18,9 @@
             line-height: 1.6;
         }
 
-        /* Header */
         .header {
-            background: rgba(15, 15, 35, 0.9);
-            padding: 20px;
+            background: rgba(15, 15, 35, 0.95);
+            padding: 15px 20px;
             position: fixed;
             top: 0;
             left: 0;
@@ -40,7 +39,7 @@
         }
 
         .logo {
-            font-size: 2rem;
+            font-size: 1.8rem;
             font-weight: bold;
             background: linear-gradient(45deg, #00ffff, #ff00ff, #00ff88);
             background-size: 300% 300%;
@@ -58,7 +57,7 @@
         .cart-btn {
             background: linear-gradient(45deg, #00ffff, #ff00ff);
             border: none;
-            padding: 12px 24px;
+            padding: 10px 20px;
             border-radius: 25px;
             color: white;
             font-weight: 600;
@@ -66,6 +65,7 @@
             position: relative;
             transition: all 0.3s ease;
             box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+            font-size: 0.9rem;
         }
 
         .cart-btn:hover {
@@ -80,19 +80,18 @@
             background: #ff0066;
             color: white;
             border-radius: 50%;
-            width: 24px;
-            height: 24px;
+            width: 22px;
+            height: 22px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 0.8rem;
+            font-size: 0.75rem;
             font-weight: bold;
         }
 
-        /* Main Content */
         .main-content {
-            margin-top: 100px;
-            padding: 40px 20px;
+            margin-top: 80px;
+            padding: 30px 15px;
             max-width: 1200px;
             margin-left: auto;
             margin-right: auto;
@@ -101,20 +100,21 @@
         .category-nav {
             display: flex;
             flex-wrap: wrap;
-            gap: 15px;
-            margin-bottom: 40px;
+            gap: 10px;
+            margin-bottom: 30px;
             justify-content: center;
         }
 
         .category-btn {
             background: rgba(0, 255, 255, 0.1);
             border: 1px solid rgba(0, 255, 255, 0.3);
-            padding: 12px 24px;
-            border-radius: 25px;
+            padding: 10px 18px;
+            border-radius: 20px;
             color: #00ffff;
             cursor: pointer;
             transition: all 0.3s ease;
             backdrop-filter: blur(10px);
+            font-size: 0.9rem;
         }
 
         .category-btn.active,
@@ -126,102 +126,64 @@
         }
 
         .menu-section {
-            margin-bottom: 60px;
+            margin-bottom: 50px;
         }
 
         .section-title {
-            font-size: 2.5rem;
+            font-size: 2rem;
             color: #00ffff;
             text-align: center;
-            margin-bottom: 40px;
+            margin-bottom: 30px;
             text-shadow: 0 0 20px rgba(0, 255, 255, 0.8);
-            animation: titleGlow 3s infinite ease-in-out;
-        }
-
-        @keyframes titleGlow {
-            0%, 100% { 
-                color: #00ffff; 
-                text-shadow: 0 0 20px rgba(0, 255, 255, 0.8);
-            }
-            50% { 
-                color: #ff00ff; 
-                text-shadow: 0 0 20px rgba(255, 0, 255, 0.8);
-            }
         }
 
         .menu-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 25px;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
         }
 
         .menu-item {
             background: rgba(15, 15, 35, 0.8);
             border: 1px solid rgba(0, 255, 255, 0.3);
-            border-radius: 15px;
-            padding: 25px;
+            border-radius: 12px;
+            padding: 20px;
             backdrop-filter: blur(15px);
             transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .menu-item::before {
-            content: '';
-            position: absolute;
-            top: -2px;
-            left: -2px;
-            right: -2px;
-            bottom: -2px;
-            background: linear-gradient(45deg, #00ffff, #ff00ff, #00ff88, #ffff00);
-            background-size: 400% 400%;
-            border-radius: 17px;
-            z-index: -1;
-            animation: borderGlow 4s linear infinite;
-            opacity: 0;
-            transition: opacity 0.3s;
-        }
-
-        .menu-item:hover::before {
-            opacity: 1;
-        }
-
-        @keyframes borderGlow {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
         }
 
         .menu-item:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 35px rgba(0, 255, 255, 0.2);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 255, 255, 0.2);
+            border-color: #ff00ff;
         }
 
         .item-header {
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
-            margin-bottom: 15px;
+            margin-bottom: 12px;
+            gap: 10px;
         }
 
         .item-name {
-            font-size: 1.3rem;
+            font-size: 1.1rem;
             font-weight: 600;
             color: #a0c4ff;
-            text-shadow: 0 0 10px rgba(160, 196, 255, 0.5);
+            flex: 1;
         }
 
         .item-price {
-            font-size: 1.4rem;
+            font-size: 1.2rem;
             font-weight: bold;
             color: #00ff88;
-            text-shadow: 0 0 15px rgba(0, 255, 136, 0.8);
+            white-space: nowrap;
         }
 
         .item-description {
             color: #b8c5d1;
-            margin-bottom: 20px;
-            font-size: 0.95rem;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
         }
 
         .add-to-cart {
@@ -234,22 +196,22 @@
             cursor: pointer;
             transition: all 0.3s ease;
             width: 100%;
-            font-size: 1rem;
+            font-size: 0.95rem;
         }
 
         .add-to-cart:hover {
-            transform: scale(1.05);
-            box-shadow: 0 0 25px rgba(0, 255, 136, 0.5);
+            transform: scale(1.03);
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.5);
         }
 
-        /* Cart Sidebar */
         .cart-sidebar {
             position: fixed;
             top: 0;
-            right: -400px;
-            width: 400px;
+            right: -100%;
+            width: 100%;
+            max-width: 400px;
             height: 100vh;
-            background: rgba(15, 15, 35, 0.95);
+            background: rgba(15, 15, 35, 0.98);
             backdrop-filter: blur(20px);
             border-left: 1px solid rgba(0, 255, 255, 0.3);
             transition: right 0.3s ease;
@@ -266,13 +228,13 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 30px;
-            padding-bottom: 20px;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
             border-bottom: 1px solid rgba(0, 255, 255, 0.3);
         }
 
         .cart-title {
-            font-size: 1.5rem;
+            font-size: 1.4rem;
             color: #00ffff;
             text-shadow: 0 0 15px rgba(0, 255, 255, 0.8);
         }
@@ -281,54 +243,53 @@
             background: none;
             border: none;
             color: #ff00ff;
-            font-size: 1.5rem;
+            font-size: 1.8rem;
             cursor: pointer;
-            padding: 5px;
+            padding: 5px 10px;
+            line-height: 1;
         }
 
         .cart-items {
-            margin-bottom: 30px;
+            margin-bottom: 25px;
         }
 
         .cart-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
             padding: 15px 0;
             border-bottom: 1px solid rgba(0, 255, 255, 0.1);
-        }
-
-        .cart-item-info {
-            flex: 1;
         }
 
         .cart-item-name {
             color: #a0c4ff;
             font-weight: 600;
-            margin-bottom: 5px;
+            margin-bottom: 8px;
+            font-size: 1rem;
         }
 
         .cart-item-price {
             color: #00ff88;
-            font-size: 0.9rem;
+            font-size: 0.95rem;
+            margin-bottom: 10px;
         }
 
         .quantity-controls {
             display: flex;
             align-items: center;
-            gap: 10px;
-            margin: 10px 0;
+            gap: 12px;
         }
 
         .qty-btn {
             background: rgba(0, 255, 255, 0.2);
             border: 1px solid rgba(0, 255, 255, 0.3);
             color: #00ffff;
-            width: 30px;
-            height: 30px;
+            width: 32px;
+            height: 32px;
             border-radius: 50%;
             cursor: pointer;
             transition: all 0.3s ease;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
         .qty-btn:hover {
@@ -342,30 +303,32 @@
             font-weight: 600;
             min-width: 30px;
             text-align: center;
+            font-size: 1.1rem;
         }
 
         .remove-item {
             background: rgba(255, 0, 100, 0.2);
             border: 1px solid rgba(255, 0, 100, 0.3);
             color: #ff0064;
-            padding: 5px 10px;
+            padding: 6px 12px;
             border-radius: 15px;
             cursor: pointer;
-            font-size: 0.8rem;
+            font-size: 0.85rem;
+            margin-left: auto;
         }
 
         .cart-total {
             background: rgba(0, 255, 255, 0.1);
             padding: 20px;
-            border-radius: 15px;
-            margin-bottom: 20px;
+            border-radius: 12px;
+            margin-bottom: 15px;
             border: 1px solid rgba(0, 255, 255, 0.3);
         }
 
         .total-label {
             color: #a0c4ff;
             font-size: 1.1rem;
-            margin-bottom: 10px;
+            margin-bottom: 8px;
         }
 
         .total-amount {
@@ -389,9 +352,14 @@
             box-shadow: 0 0 25px rgba(255, 0, 255, 0.3);
         }
 
-        .order-btn:hover {
+        .order-btn:hover:not(:disabled) {
             transform: scale(1.02);
             box-shadow: 0 0 35px rgba(0, 255, 255, 0.5);
+        }
+
+        .order-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
         }
 
         .empty-cart {
@@ -400,33 +368,329 @@
             padding: 40px 20px;
         }
 
-        /* Responsive */
-        @media (max-width: 768px) {
-            .cart-sidebar {
-                width: 100%;
-                right: -100%;
+        /* ORDER CARD MODAL */
+        .order-card-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 3000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .order-card-modal.show {
+            display: flex;
+        }
+
+        .order-card {
+            background: linear-gradient(135deg, rgba(15, 15, 35, 0.95), rgba(30, 30, 60, 0.95));
+            border: 2px solid;
+            border-image: linear-gradient(45deg, #00ffff, #ff00ff, #00ff88) 1;
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 500px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 0 50px rgba(0, 255, 255, 0.3);
+            animation: cardAppear 0.4s ease-out;
+        }
+
+        @keyframes cardAppear {
+            from {
+                opacity: 0;
+                transform: scale(0.9) translateY(20px);
             }
-            
-            .menu-grid {
-                grid-template-columns: 1fr;
-            }
-            
-            .header-content {
-                flex-direction: column;
-                gap: 15px;
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
             }
         }
 
-        /* Hidden sections */
+        .order-card-header {
+            text-align: center;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid rgba(0, 255, 255, 0.3);
+        }
+
+        .order-card-logo {
+            font-size: 2.2rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #00ffff, #ff00ff, #00ff88);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 3s ease-in-out infinite;
+            margin-bottom: 10px;
+        }
+
+        .order-card-title {
+            color: #00ffff;
+            font-size: 1.5rem;
+            text-shadow: 0 0 15px rgba(0, 255, 255, 0.8);
+            margin-bottom: 5px;
+        }
+
+        .order-card-subtitle {
+            color: #a0c4ff;
+            font-size: 0.95rem;
+        }
+
+        .order-items-list {
+            margin-bottom: 25px;
+        }
+
+        .order-card-item {
+            background: rgba(0, 255, 255, 0.05);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .order-item-details {
+            flex: 1;
+        }
+
+        .order-item-name {
+            color: #a0c4ff;
+            font-weight: 600;
+            font-size: 1.05rem;
+            margin-bottom: 5px;
+        }
+
+        .order-item-qty {
+            color: #8a9ba8;
+            font-size: 0.9rem;
+        }
+
+        .order-item-price {
+            color: #00ff88;
+            font-weight: bold;
+            font-size: 1.1rem;
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.6);
+        }
+
+        .order-card-total {
+            background: linear-gradient(135deg, rgba(0, 255, 255, 0.15), rgba(255, 0, 255, 0.15));
+            border: 2px solid rgba(0, 255, 255, 0.4);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .order-total-label {
+            color: #a0c4ff;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        .order-total-amount {
+            font-size: 2.5rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #00ff88, #00ffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(0, 255, 136, 0.8);
+        }
+
+        .order-card-instruction {
+            background: rgba(255, 0, 255, 0.1);
+            border: 1px solid rgba(255, 0, 255, 0.3);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .order-card-instruction-text {
+            color: #ff00ff;
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .order-card-instruction-sub {
+            color: #a0c4ff;
+            font-size: 0.9rem;
+        }
+
+        .order-card-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .order-card-btn {
+            flex: 1;
+            padding: 14px;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-close-card {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-close-card:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.02);
+        }
+
+        .btn-new-order {
+            background: linear-gradient(45deg, #00ff88, #00ffff);
+            color: #000;
+        }
+
+        .btn-new-order:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 25px rgba(0, 255, 136, 0.5);
+        }
+
         .menu-section.hidden {
             display: none;
+        }
+
+        /* MOBILE OPTIMIZATIONS */
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 1.5rem;
+            }
+
+            .cart-btn {
+                padding: 8px 16px;
+                font-size: 0.85rem;
+            }
+
+            .main-content {
+                padding: 20px 12px;
+                margin-top: 70px;
+            }
+
+            .category-nav {
+                gap: 8px;
+            }
+
+            .category-btn {
+                padding: 8px 14px;
+                font-size: 0.85rem;
+            }
+
+            .section-title {
+                font-size: 1.6rem;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .menu-item {
+                padding: 16px;
+            }
+
+            .item-name {
+                font-size: 1rem;
+            }
+
+            .item-price {
+                font-size: 1.1rem;
+            }
+
+            .item-description {
+                font-size: 0.85rem;
+            }
+
+            .cart-sidebar {
+                max-width: 100%;
+            }
+
+            .order-card {
+                padding: 20px;
+                margin: 10px;
+            }
+
+            .order-card-logo {
+                font-size: 1.8rem;
+            }
+
+            .order-card-title {
+                font-size: 1.3rem;
+            }
+
+            .order-total-amount {
+                font-size: 2rem;
+            }
+
+            .order-card-actions {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header-content {
+                padding: 0 10px;
+            }
+
+            .logo {
+                font-size: 1.3rem;
+            }
+
+            .main-content {
+                padding: 15px 10px;
+            }
+
+            .section-title {
+                font-size: 1.4rem;
+            }
+
+            .order-card {
+                padding: 15px;
+            }
+        }
+
+        /* SMOOTH SCROLLING */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* LOADING ANIMATION */
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        .cart-count {
+            animation: pulse 2s infinite;
         }
     </style>
 </head>
 <body>
     <header class="header">
         <div class="header-content">
-            <a class="logo" href="index.html">Le Puzzle</a>
+            <div class="logo">Le Puzzle</div>
             <button class="cart-btn" onclick="toggleCart()">
                 🛒 Panier
                 <span class="cart-count" id="cartCount">0</span>
@@ -438,10 +702,10 @@
         <nav class="category-nav">
             <button class="category-btn active" onclick="showCategory('all')">Tout</button>
             <button class="category-btn" onclick="showCategory('tapas')">Tapas</button>
-            <button class="category-btn" onclick="showCategory('entrees')">Nos Entrées</button>
-            <button class="category-btn" onclick="showCategory('viandes')">Viandes & Volailles</button>
-            <button class="category-btn" onclick="showCategory('poissons')">Nos Poissons</button>
-            <button class="category-btn" onclick="showCategory('pates')">Nos Pâtes</button>
+            <button class="category-btn" onclick="showCategory('entrees')">Entrées</button>
+            <button class="category-btn" onclick="showCategory('viandes')">Viandes</button>
+            <button class="category-btn" onclick="showCategory('poissons')">Poissons</button>
+            <button class="category-btn" onclick="showCategory('pates')">Pâtes</button>
             <button class="category-btn" onclick="showCategory('whiskies')">Whiskies</button>
             <button class="category-btn" onclick="showCategory('vodkas')">Vodkas</button>
         </nav>
@@ -599,11 +863,11 @@
 
                 <div class="menu-item">
                     <div class="item-header">
-                        <div class="item-name">Filet de bœuf au beurre meunière légumes de saison</div>
+                        <div class="item-name">Filet de bœuf au beurre meunière</div>
                         <div class="item-price">140 DH</div>
                     </div>
-                    <div class="item-description">Filet de bœuf grillé avec légumes frais</div>
-                    <button class="add-to-cart" onclick="addToCart('Filet de bœuf au beurre meunière légumes de saison', 140)">Ajouter au panier</button>
+                    <div class="item-description">Filet de bœuf grillé avec légumes de saison</div>
+                    <button class="add-to-cart" onclick="addToCart('Filet de bœuf au beurre meunière', 140)">Ajouter au panier</button>
                 </div>
 
                 <div class="menu-item">
@@ -611,17 +875,8 @@
                         <div class="item-name">Entrecôte façon châteaubriand</div>
                         <div class="item-price">120 DH</div>
                     </div>
-                    <div class="item-description">Entrecôte grillée accompagnée de sauce châteaubriand</div>
+                    <div class="item-description">Entrecôte grillée sauce châteaubriand</div>
                     <button class="add-to-cart" onclick="addToCart('Entrecôte façon châteaubriand', 120)">Ajouter au panier</button>
-                </div>
-
-                <div class="menu-item">
-                    <div class="item-header">
-                        <div class="item-name">Émincé de bœuf aux champignons</div>
-                        <div class="item-price">135 DH</div>
-                    </div>
-                    <div class="item-description">Émincé de bœuf sauté aux champignons frais</div>
-                    <button class="add-to-cart" onclick="addToCart('Émincé de bœuf aux champignons', 135)">Ajouter au panier</button>
                 </div>
             </div>
         </section>
@@ -659,38 +914,11 @@
 
                 <div class="menu-item">
                     <div class="item-header">
-                        <div class="item-name">Crevette grise à la plancha au gros sel</div>
-                        <div class="item-price">110 DH</div>
-                    </div>
-                    <div class="item-description">Crevettes grises grillées au gros sel</div>
-                    <button class="add-to-cart" onclick="addToCart('Crevette grise à la plancha au gros sel', 110)">Ajouter au panier</button>
-                </div>
-
-                <div class="menu-item">
-                    <div class="item-header">
-                        <div class="item-name">Filet d'espadon grillé avec sa garniture</div>
+                        <div class="item-name">Filet d'espadon grillé</div>
                         <div class="item-price">150 DH</div>
                     </div>
                     <div class="item-description">Filet d'espadon grillé avec légumes</div>
-                    <button class="add-to-cart" onclick="addToCart('Filet d\'espadon grillé avec sa garniture', 150)">Ajouter au panier</button>
-                </div>
-
-                <div class="menu-item">
-                    <div class="item-header">
-                        <div class="item-name">Filet de st-pierre à la plancha</div>
-                        <div class="item-price">150 DH</div>
-                    </div>
-                    <div class="item-description">Filet de st-pierre grillé à la plancha</div>
-                    <button class="add-to-cart" onclick="addToCart('Filet de st-pierre à la plancha', 150)">Ajouter au panier</button>
-                </div>
-
-                <div class="menu-item">
-                    <div class="item-header">
-                        <div class="item-name">Friture de calamars</div>
-                        <div class="item-price">95 DH</div>
-                    </div>
-                    <div class="item-description">Anneaux de calamars frits croustillants</div>
-                    <button class="add-to-cart" onclick="addToCart('Friture de calamars', 95)">Ajouter au panier</button>
+                    <button class="add-to-cart" onclick="addToCart('Filet d\'espadon grillé', 150)">Ajouter au panier</button>
                 </div>
             </div>
         </section>
@@ -713,17 +941,8 @@
                         <div class="item-name">Spaghetti bolognaise</div>
                         <div class="item-price">100 DH</div>
                     </div>
-                    <div class="item-description">Spaghetti à la sauce bolognaise traditionnelle</div>
+                    <div class="item-description">Spaghetti à la sauce bolognaise</div>
                     <button class="add-to-cart" onclick="addToCart('Spaghetti bolognaise', 100)">Ajouter au panier</button>
-                </div>
-
-                <div class="menu-item">
-                    <div class="item-header">
-                        <div class="item-name">Tagliatelle aux gambas</div>
-                        <div class="item-price">120 DH</div>
-                    </div>
-                    <div class="item-description">Tagliatelle fraîches aux crevettes</div>
-                    <button class="add-to-cart" onclick="addToCart('Tagliatelle aux gambas', 120)">Ajouter au panier</button>
                 </div>
             </div>
         </section>
@@ -734,20 +953,11 @@
             <div class="menu-grid">
                 <div class="menu-item">
                     <div class="item-header">
-                        <div class="item-name">Bushmill's</div>
-                        <div class="item-price">60 DH <span style="font-size: 0.8em; color: #8a9ba8;">/ 1100 DH bouteille</span></div>
-                    </div>
-                    <div class="item-description">Whisky irlandais single malt</div>
-                    <button class="add-to-cart" onclick="addToCart('Bushmill\'s (verre)', 60)">Ajouter au panier</button>
-                </div>
-
-                <div class="menu-item">
-                    <div class="item-header">
                         <div class="item-name">Red Label</div>
-                        <div class="item-price">85 DH <span style="font-size: 0.8em; color: #8a9ba8;">/ 1300 DH bouteille</span></div>
+                        <div class="item-price">85 DH</div>
                     </div>
                     <div class="item-description">Johnnie Walker Red Label</div>
-                    <button class="add-to-cart" onclick="addToCart('Red Label (verre)', 85)">Ajouter au panier</button>
+                    <button class="add-to-cart" onclick="addToCart('Red Label', 85)">Ajouter au panier</button>
                 </div>
 
                 <div class="menu-item">
@@ -756,79 +966,16 @@
                         <div class="item-price">60 DH</div>
                     </div>
                     <div class="item-description">Johnnie Walker Black Label</div>
-                    <button class="add-to-cart" onclick="addToCart('Black Label (verre)', 60)">Ajouter au panier</button>
-                </div>
-
-                <div class="menu-item">
-                    <div class="item-header">
-                        <div class="item-name">J&B</div>
-                        <div class="item-price">60 DH <span style="font-size: 0.8em; color: #8a9ba8;">/ 1300 DH bouteille</span></div>
-                    </div>
-                    <div class="item-description">Whisky écossais blend</div>
-                    <button class="add-to-cart" onclick="addToCart('J&B (verre)', 60)">Ajouter au panier</button>
-                </div>
-
-                <div class="menu-item">
-                    <div class="item-header">
-                        <div class="item-name">Ballantine's</div>
-                        <div class="item-price">85 DH <span style="font-size: 0.8em; color: #8a9ba8;">/ 1300 DH bouteille</span></div>
-                    </div>
-                    <div class="item-description">Whisky écossais blend premium</div>
-                    <button class="add-to-cart" onclick="addToCart('Ballantine\'s (verre)', 85)">Ajouter au panier</button>
-                </div>
-
-                <div class="menu-item">
-                    <div class="item-header">
-                        <div class="item-name">Chivas 12 ans</div>
-                        <div class="item-price">85 DH <span style="font-size: 0.8em; color: #8a9ba8;">/ 1800 DH bouteille</span></div>
-                    </div>
-                    <div class="item-description">Whisky écossais blend 12 ans d'âge</div>
-                    <button class="add-to-cart" onclick="addToCart('Chivas 12 ans (verre)', 85)">Ajouter au panier</button>
-                </div>
-
-                <div class="menu-item">
-                    <div class="item-header">
-                        <div class="item-name">Dimple</div>
-                        <div class="item-price">85 DH <span style="font-size: 0.8em; color: #8a9ba8;">/ 1300 DH bouteille</span></div>
-                    </div>
-                    <div class="item-description">Whisky écossais blend deluxe</div>
-                    <button class="add-to-cart" onclick="addToCart('Dimple (verre)', 85)">Ajouter au panier</button>
+                    <button class="add-to-cart" onclick="addToCart('Black Label', 60)">Ajouter au panier</button>
                 </div>
 
                 <div class="menu-item">
                     <div class="item-header">
                         <div class="item-name">Jack Daniel's</div>
-                        <div class="item-price">85 DH <span style="font-size: 0.8em; color: #8a9ba8;">/ 1300 DH bouteille</span></div>
+                        <div class="item-price">85 DH</div>
                     </div>
                     <div class="item-description">Whiskey Tennessee sour mash</div>
-                    <button class="add-to-cart" onclick="addToCart('Jack Daniel\'s (verre)', 85)">Ajouter au panier</button>
-                </div>
-
-                <div class="menu-item">
-                    <div class="item-header">
-                        <div class="item-name">Jack Daniel's Honey</div>
-                        <div class="item-price">100 DH <span style="font-size: 0.8em; color: #8a9ba8;">/ 1800 DH bouteille</span></div>
-                    </div>
-                    <div class="item-description">Whiskey au miel Tennessee</div>
-                    <button class="add-to-cart" onclick="addToCart('Jack Daniel\'s Honey (verre)', 100)">Ajouter au panier</button>
-                </div>
-
-                <div class="menu-item">
-                    <div class="item-header">
-                        <div class="item-name">Double Black</div>
-                        <div class="item-price">500 DH</div>
-                    </div>
-                    <div class="item-description">Johnnie Walker Double Black</div>
-                    <button class="add-to-cart" onclick="addToCart('Double Black', 500)">Ajouter au panier</button>
-                </div>
-
-                <div class="menu-item">
-                    <div class="item-header">
-                        <div class="item-name">Blue Label</div>
-                        <div class="item-price">-</div>
-                    </div>
-                    <div class="item-description">Johnnie Walker Blue Label - Prix sur demande</div>
-                    <button class="add-to-cart" onclick="alert('Veuillez demander le prix au serveur')">Prix sur demande</button>
+                    <button class="add-to-cart" onclick="addToCart('Jack Daniel\'s', 85)">Ajouter au panier</button>
                 </div>
             </div>
         </section>
@@ -839,65 +986,20 @@
             <div class="menu-grid">
                 <div class="menu-item">
                     <div class="item-header">
-                        <div class="item-name">Moskovskaya</div>
-                        <div class="item-price">60 DH <span style="font-size: 0.8em; color: #8a9ba8;">/ 1000 DH bouteille</span></div>
-                    </div>
-                    <div class="item-description">Vodka russe premium</div>
-                    <button class="add-to-cart" onclick="addToCart('Moskovskaya (verre)', 60)">Ajouter au panier</button>
-                </div>
-
-                <div class="menu-item">
-                    <div class="item-header">
-                        <div class="item-name">Stolichnaya</div>
-                        <div class="item-price">60 DH <span style="font-size: 0.8em; color: #8a9ba8;">/ 1000 DH bouteille</span></div>
-                    </div>
-                    <div class="item-description">Vodka russe authentique</div>
-                    <button class="add-to-cart" onclick="addToCart('Stolichnaya (verre)', 60)">Ajouter au panier</button>
-                </div>
-
-                <div class="menu-item">
-                    <div class="item-header">
                         <div class="item-name">Absolut Bleu</div>
-                        <div class="item-price">60 DH <span style="font-size: 0.8em; color: #8a9ba8;">/ 1000 DH bouteille</span></div>
+                        <div class="item-price">60 DH</div>
                     </div>
                     <div class="item-description">Vodka suédoise classique</div>
-                    <button class="add-to-cart" onclick="addToCart('Absolut Bleu (verre)', 60)">Ajouter au panier</button>
-                </div>
-
-                <div class="menu-item">
-                    <div class="item-header">
-                        <div class="item-name">Absolut Citron, Mandarine</div>
-                        <div class="item-price">70 DH <span style="font-size: 0.8em; color: #8a9ba8;">/ 1200 DH bouteille</span></div>
-                    </div>
-                    <div class="item-description">Vodka aromatisée aux agrumes</div>
-                    <button class="add-to-cart" onclick="addToCart('Absolut Citron/Mandarine (verre)', 70)">Ajouter au panier</button>
+                    <button class="add-to-cart" onclick="addToCart('Absolut Bleu', 60)">Ajouter au panier</button>
                 </div>
 
                 <div class="menu-item">
                     <div class="item-header">
                         <div class="item-name">Grey Goose</div>
-                        <div class="item-price">85 DH <span style="font-size: 0.8em; color: #8a9ba8;">/ 1400 DH bouteille</span></div>
+                        <div class="item-price">85 DH</div>
                     </div>
                     <div class="item-description">Vodka française ultra premium</div>
-                    <button class="add-to-cart" onclick="addToCart('Grey Goose (verre)', 85)">Ajouter au panier</button>
-                </div>
-
-                <div class="menu-item">
-                    <div class="item-header">
-                        <div class="item-name">Belvedere</div>
-                        <div class="item-price">85 DH <span style="font-size: 0.8em; color: #8a9ba8;">/ 1400 DH bouteille</span></div>
-                    </div>
-                    <div class="item-description">Vodka polonaise luxury</div>
-                    <button class="add-to-cart" onclick="addToCart('Belvedere (verre)', 85)">Ajouter au panier</button>
-                </div>
-
-                <div class="menu-item">
-                    <div class="item-header">
-                        <div class="item-name">Elite By Stoli</div>
-                        <div class="item-price">100 DH <span style="font-size: 0.8em; color: #8a9ba8;">/ 1800 DH bouteille</span></div>
-                    </div>
-                    <div class="item-description">Vodka russe ultra premium</div>
-                    <button class="add-to-cart" onclick="addToCart('Elite By Stoli (verre)', 100)">Ajouter au panier</button>
+                    <button class="add-to-cart" onclick="addToCart('Grey Goose', 85)">Ajouter au panier</button>
                 </div>
             </div>
         </section>
@@ -925,18 +1027,44 @@
         <button class="order-btn" onclick="placeOrder()">Confirmer la commande</button>
     </div>
 
+    <!-- Order Card Modal -->
+    <div class="order-card-modal" id="orderCardModal">
+        <div class="order-card">
+            <div class="order-card-header">
+                <div class="order-card-logo">Le Puzzle</div>
+                <div class="order-card-title">Votre Commande</div>
+                <div class="order-card-subtitle">Récapitulatif complet</div>
+            </div>
+
+            <div class="order-items-list" id="orderItemsList"></div>
+
+            <div class="order-card-total">
+                <div class="order-total-label">TOTAL À PAYER</div>
+                <div class="order-total-amount" id="orderTotalAmount">0 DH</div>
+            </div>
+
+            <div class="order-card-instruction">
+                <div class="order-card-instruction-text">📱 Montrez cette carte au serveur</div>
+                <div class="order-card-instruction-sub">Il prendra votre commande immédiatement</div>
+            </div>
+
+            <div class="order-card-actions">
+                <button class="order-card-btn btn-close-card" onclick="closeOrderCard()">Fermer</button>
+                <button class="order-card-btn btn-new-order" onclick="newOrder()">Nouvelle commande</button>
+            </div>
+        </div>
+    </div>
+
     <script>
         let cart = [];
         let total = 0;
 
         function showCategory(category) {
-            // Update active button
             document.querySelectorAll('.category-btn').forEach(btn => {
                 btn.classList.remove('active');
             });
             event.target.classList.add('active');
 
-            // Show/hide sections
             document.querySelectorAll('.menu-section').forEach(section => {
                 if (category === 'all' || section.dataset.category === category) {
                     section.classList.remove('hidden');
@@ -961,7 +1089,6 @@
             
             updateCartDisplay();
             
-            // Visual feedback
             event.target.style.transform = 'scale(0.95)';
             setTimeout(() => {
                 event.target.style.transform = 'scale(1)';
@@ -987,15 +1114,12 @@
             const cartCount = document.getElementById('cartCount');
             const totalAmount = document.getElementById('totalAmount');
             
-            // Update cart count
             const itemCount = cart.reduce((sum, item) => sum + item.quantity, 0);
             cartCount.textContent = itemCount;
             
-            // Calculate total
             total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
             totalAmount.textContent = total + ' DH';
             
-            // Update cart items display
             if (cart.length === 0) {
                 cartItems.innerHTML = `
                     <div class="empty-cart">
@@ -1006,15 +1130,13 @@
             } else {
                 cartItems.innerHTML = cart.map((item, index) => `
                     <div class="cart-item">
-                        <div class="cart-item-info">
-                            <div class="cart-item-name">${item.name}</div>
-                            <div class="cart-item-price">${item.price} DH</div>
-                            <div class="quantity-controls">
-                                <button class="qty-btn" onclick="updateQuantity(${index}, -1)">-</button>
-                                <span class="quantity">${item.quantity}</span>
-                                <button class="qty-btn" onclick="updateQuantity(${index}, 1)">+</button>
-                                <button class="remove-item" onclick="removeFromCart(${index})">Supprimer</button>
-                            </div>
+                        <div class="cart-item-name">${item.name}</div>
+                        <div class="cart-item-price">${item.price} DH × ${item.quantity}</div>
+                        <div class="quantity-controls">
+                            <button class="qty-btn" onclick="updateQuantity(${index}, -1)">−</button>
+                            <span class="quantity">${item.quantity}</span>
+                            <button class="qty-btn" onclick="updateQuantity(${index}, 1)">+</button>
+                            <button class="remove-item" onclick="removeFromCart(${index})">Supprimer</button>
                         </div>
                     </div>
                 `).join('');
@@ -1032,33 +1154,50 @@
                 return;
             }
             
-            const orderSummary = cart.map(item => 
-                `${item.quantity}x ${item.name} - ${item.price * item.quantity} DH`
-            ).join('\n');
+            const orderItemsList = document.getElementById('orderItemsList');
+            const orderTotalAmount = document.getElementById('orderTotalAmount');
             
-            const message = `Nouvelle commande Le Puzzle:\n\n${orderSummary}\n\nTotal: ${total} DH\n\nMerci de préparer cette commande.`;
+            orderItemsList.innerHTML = cart.map(item => `
+                <div class="order-card-item">
+                    <div class="order-item-details">
+                        <div class="order-item-name">${item.name}</div>
+                        <div class="order-item-qty">Quantité: ${item.quantity}</div>
+                    </div>
+                    <div class="order-item-price">${item.price * item.quantity} DH</div>
+                </div>
+            `).join('');
             
-            // You can replace this with actual order processing
-            alert(`Commande envoyée!\n\n${message}`);
+            orderTotalAmount.textContent = total + ' DH';
             
-            // Clear cart
-            cart = [];
-            updateCartDisplay();
+            document.getElementById('orderCardModal').classList.add('show');
             toggleCart();
         }
 
-        // Initialize
+        function closeOrderCard() {
+            document.getElementById('orderCardModal').classList.remove('show');
+        }
+
+        function newOrder() {
+            cart = [];
+            updateCartDisplay();
+            closeOrderCard();
+        }
+
         document.addEventListener('DOMContentLoaded', function() {
             updateCartDisplay();
         });
 
-        // Close cart when clicking outside
         document.addEventListener('click', function(event) {
             const cartSidebar = document.getElementById('cartSidebar');
             const cartBtn = document.querySelector('.cart-btn');
+            const modal = document.getElementById('orderCardModal');
             
             if (!cartSidebar.contains(event.target) && !cartBtn.contains(event.target) && cartSidebar.classList.contains('open')) {
                 toggleCart();
+            }
+            
+            if (event.target === modal) {
+                closeOrderCard();
             }
         });
     </script>
