@@ -960,6 +960,260 @@
             opacity: 1;
             transform: translateY(0);
         }
+        /* RÉSERVATION SECTION */
+        .reservation-section {
+            padding: 80px 20px;
+            background: radial-gradient(ellipse at center, rgba(15, 15, 35, 0.95) 0%, rgba(0, 0, 0, 0.98) 100%);
+            position: relative;
+        }
+
+        .reservation-wrapper {
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(15, 15, 35, 0.9);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            padding: 40px;
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            box-shadow: 0 20px 60px rgba(0, 255, 255, 0.2);
+        }
+
+        .reservation-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .reservation-subtitle {
+            color: #a0c4ff;
+            font-size: 1.1rem;
+            margin-top: 10px;
+        }
+
+        .info-banner {
+            background: rgba(0, 255, 255, 0.1);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .info-banner p {
+            color: #a0c4ff;
+            margin: 5px 0;
+            font-size: 0.95rem;
+        }
+
+        .info-banner strong {
+            color: #00ffff;
+        }
+
+        .reservation-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .form-group {
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #00ffff;
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 2px solid rgba(0, 255, 255, 0.3);
+            border-radius: 12px;
+            color: #e0e6ed;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #00ffff;
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+            background: rgba(0, 0, 0, 0.7);
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+            font-family: inherit;
+        }
+
+        .form-group select {
+            cursor: pointer;
+        }
+
+        .error-msg {
+            display: none;
+            color: #ff0066;
+            font-size: 0.85rem;
+            margin-top: 5px;
+        }
+
+        .form-group.error input,
+        .form-group.error select {
+            border-color: #ff0066;
+            animation: shake 0.3s;
+        }
+
+        .form-group.error .error-msg {
+            display: block;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            75% { transform: translateX(8px); }
+        }
+
+        .btn-reserve {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(45deg, #00ffff, #ff00ff);
+            border: none;
+            border-radius: 50px;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(0, 255, 255, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-reserve:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255, 0, 255, 0.6);
+        }
+
+        .btn-reserve:active {
+            transform: translateY(0);
+        }
+
+        /* RESPONSIVE - Mobile First */
+        @media (max-width: 768px) {
+            .reservation-wrapper {
+                padding: 25px 20px;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .form-group input,
+            .form-group select,
+            .form-group textarea {
+                padding: 12px;
+            }
+            
+            .btn-reserve {
+                padding: 15px;
+                font-size: 1.1rem;
+            }
+        }
+
+        @media (min-width: 769px) {
+            .reservation-wrapper {
+                padding: 50px;
+            }
+        }
+                /* MODAL OVERLAY pour le formulaire */
+        .reservation-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 9999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .reservation-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .reservation-section {
+            padding: 0;
+            background: transparent;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .reservation-wrapper {
+            position: relative;
+            animation: slideUp 0.5s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Bouton Fermer */
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 0, 102, 0.2);
+            border: 2px solid #ff0066;
+            border-radius: 50%;
+            color: #ff0066;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1;
+        }
+
+        .close-btn:hover {
+            background: #ff0066;
+            color: white;
+            transform: rotate(90deg);
+        }
     </style>
 </head>
 <body>
@@ -980,8 +1234,7 @@
             <p class="tagline">Une expérience culinaire extraordinaire</p>
             <div class="hero-buttons">
                 <a href="menu.html" class="btn btn-primary">Découvrir le Menu</a>
-                <a href="" class="btn btn-secondary">Réserver</a>
-            </div>
+                <a href="javascript:void(0)" class="btn btn-secondary" onclick="showReservation()">Réserver</a>            </div>
         </div>
     </section>
 
@@ -1132,6 +1385,83 @@
             </div>
         </div>
     </section>
+    <!-- MODAL RÉSERVATION (caché par défaut) -->
+    <div class="reservation-overlay" id="reservationOverlay">
+        <section class="reservation-section" id="reservation">
+            <div class="container">
+                <div class="reservation-wrapper">
+                    <!-- Bouton fermer -->
+                    <button class="close-btn" onclick="closeReservation()">×</button>
+                    
+                    <div class="reservation-header">
+                        <h2 class="section-title">Réserver une Table</h2>
+                        <p class="reservation-subtitle">Confirmation en 30 secondes via WhatsApp</p>
+                    </div>
+
+                    <div class="info-banner">
+                        <p><strong>📍</strong> 79 Av. Ibn Sina, Rabat</p>
+                        <p><strong>📞</strong> 0673-120073</p>
+                        <p><strong>🕒</strong> 16h-2h (Dim-Jeu) | 16h-3h (Ven-Sam)</p>
+                    </div>
+
+                    <form id="reservationForm" class="reservation-form">
+                        <div class="form-group">
+                            <label for="name">Nom complet *</label>
+                            <input type="text" id="name" placeholder="Votre nom" required>
+                            <span class="error-msg">Nom requis</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Téléphone *</label>
+                            <input type="tel" id="phone" placeholder="06XXXXXXXX" required>
+                            <span class="error-msg">Format: 06XXXXXXXX</span>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="date">Date *</label>
+                                <input type="date" id="date" required>
+                                <span class="error-msg">Date requise</span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="time">Heure *</label>
+                                <input type="time" id="time" required>
+                                <span class="error-msg">Heure requise</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="guests">Nombre de personnes *</label>
+                            <select id="guests" required>
+                                <option value="">Choisir...</option>
+                                <option value="1">1 personne</option>
+                                <option value="2">2 personnes</option>
+                                <option value="3">3 personnes</option>
+                                <option value="4">4 personnes</option>
+                                <option value="5">5 personnes</option>
+                                <option value="6">6 personnes</option>
+                                <option value="7+">7+ personnes</option>
+                            </select>
+                            <span class="error-msg">Sélectionnez le nombre</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Demande spéciale (optionnel)</label>
+                            <textarea id="message" placeholder="Allergie, occasion spéciale..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-reserve">
+                            <span>💬</span> Confirmer sur WhatsApp
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </div>
+
+
+
 
     <footer class="footer">
         <div class="container">
@@ -1242,6 +1572,119 @@
                 features.style.background = `linear-gradient(${Math.random() * 360}deg, #1a1a1a, #2d2d2d)`;
             }
         }, 10000);
+    // Validation et envoi WhatsApp
+    const form = document.getElementById('reservationForm');
+    const phoneWhatsApp = '212673120073'; // Ton numéro
+
+    // Date min = aujourd'hui
+    document.getElementById('date').min = new Date().toISOString().split('T')[0];
+
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // Reset errors
+        document.querySelectorAll('.form-group').forEach(g => g.classList.remove('error'));
+        
+        // Récupération des valeurs
+        const name = document.getElementById('name').value.trim();
+        const phone = document.getElementById('phone').value.trim();
+        const date = document.getElementById('date').value;
+        const time = document.getElementById('time').value;
+        const guests = document.getElementById('guests').value;
+        const message = document.getElementById('message').value.trim();
+        
+        // Validation
+        let isValid = true;
+        
+        if (name.length < 2) {
+            document.getElementById('name').closest('.form-group').classList.add('error');
+            isValid = false;
+        }
+        
+        const phoneRegex = /^(0|\+212)[5-7][0-9]{8}$/;
+        if (!phoneRegex.test(phone.replace(/\s/g, ''))) {
+            document.getElementById('phone').closest('.form-group').classList.add('error');
+            isValid = false;
+        }
+        
+        if (!date) {
+            document.getElementById('date').closest('.form-group').classList.add('error');
+            isValid = false;
+        }
+        
+        if (!time) {
+            document.getElementById('time').closest('.form-group').classList.add('error');
+            isValid = false;
+        }
+        
+        if (!guests) {
+            document.getElementById('guests').closest('.form-group').classList.add('error');
+            isValid = false;
+        }
+        
+        if (!isValid) {
+            form.style.animation = 'shake 0.3s';
+            setTimeout(() => form.style.animation = '', 300);
+            return;
+        }
+        
+        // Formatage date FR
+        const dateObj = new Date(date);
+        const dateFR = dateObj.toLocaleDateString('fr-FR', { 
+            weekday: 'long', 
+            year: 'numeric', 
+            month: 'long', 
+            day: 'numeric' 
+        });
+        
+        // Message WhatsApp
+        let whatsappMsg = `🍽️ *RÉSERVATION LE PUZZLE*\n\n`;
+        whatsappMsg += `👤 *Nom:* ${name}\n`;
+        whatsappMsg += `📱 *Téléphone:* ${phone}\n`;
+        whatsappMsg += `📅 *Date:* ${dateFR}\n`;
+        whatsappMsg += `🕐 *Heure:* ${time}\n`;
+        whatsappMsg += `👥 *Personnes:* ${guests}\n`;
+        
+        if (message) {
+            whatsappMsg += `\n💬 *Message:*\n${message}`;
+        }
+        
+        // Ouvrir WhatsApp
+        const whatsappURL = `https://wa.me/${phoneWhatsApp}?text=${encodeURIComponent(whatsappMsg)}`;
+        window.open(whatsappURL, '_blank');
+        
+        // Reset form après 2s
+        setTimeout(() => {
+            form.reset();
+        }, 2000);
+    });
+    // Afficher le formulaire de réservation
+    function showReservation() {
+        const overlay = document.getElementById('reservationOverlay');
+        overlay.classList.add('active');
+        document.body.style.overflow = 'hidden'; // Bloquer le scroll
+    }
+
+    // Fermer le formulaire
+    function closeReservation() {
+        const overlay = document.getElementById('reservationOverlay');
+        overlay.classList.remove('active');
+        document.body.style.overflow = 'auto'; // Réactiver le scroll
+    }
+
+    // Fermer en cliquant en dehors du formulaire
+    document.getElementById('reservationOverlay').addEventListener('click', function(e) {
+        if (e.target === this) {
+            closeReservation();
+        }
+    });
+
+    // Fermer avec la touche Echap
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            closeReservation();
+        }
+    });
     </script>
 </body>
 </html>
