@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Le Puzzle - Menu</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: radial-gradient(ellipse at center, #0f0f23 0%, #000000 100%);
+            color: #e0e6ed;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(15, 15, 35, 0.9);
+            padding: 20px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(0, 255, 255, 0.3);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #00ffff, #ff00ff, #00ff88);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 3s ease-in-out infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .cart-btn {
+            background: linear-gradient(45deg, #00ffff, #ff00ff);
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+        }
+
+        .cart-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(255, 0, 255, 0.5);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #ff0066;
+            color: white;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-top: 100px;
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .category-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 40px;
+            justify-content: center;
+        }
+
+        .category-btn {
+            background: rgba(0, 255, 255, 0.1);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            padding: 12px 24px;
+            border-radius: 25px;
+            color: #00ffff;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .category-btn.active,
+        .category-btn:hover {
+            background: rgba(255, 0, 255, 0.2);
+            border-color: #ff00ff;
+            color: #ff00ff;
+            box-shadow: 0 0 20px rgba(255, 0, 255, 0.3);
+        }
+
+        .menu-section {
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: #00ffff;
+            text-align: center;
+            margin-bottom: 40px;
+            text-shadow: 0 0 20px rgba(0, 255, 255, 0.8);
+            animation: titleGlow 3s infinite ease-in-out;
+        }
+
+        @keyframes titleGlow {
+            0%, 100% { 
+                color: #00ffff; 
+                text-shadow: 0 0 20px rgba(0, 255, 255, 0.8);
+            }
+            50% { 
+                color: #ff00ff; 
+                text-shadow: 0 0 20px rgba(255, 0, 255, 0.8);
+            }
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+        }
+
+        .menu-item {
+            background: rgba(15, 15, 35, 0.8);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            border-radius: 15px;
+            padding: 25px;
+            backdrop-filter: blur(15px);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .menu-item::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #00ffff, #ff00ff, #00ff88, #ffff00);
+            background-size: 400% 400%;
+            border-radius: 17px;
+            z-index: -1;
+            animation: borderGlow 4s linear infinite;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .menu-item:hover::before {
+            opacity: 1;
+        }
+
+        @keyframes borderGlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 255, 255, 0.2);
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .item-name {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #a0c4ff;
+            text-shadow: 0 0 10px rgba(160, 196, 255, 0.5);
+        }
+
+        .item-price {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #00ff88;
+            text-shadow: 0 0 15px rgba(0, 255, 136, 0.8);
+        }
+
+        .item-description {
+            color: #b8c5d1;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        .add-to-cart {
+            background: linear-gradient(45deg, #00ff88, #00ffff);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            color: #000;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            font-size: 1rem;
+        }
+
+        .add-to-cart:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 25px rgba(0, 255, 136, 0.5);
+        }
+
+        /* Cart Sidebar */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 400px;
+            height: 100vh;
+            background: rgba(15, 15, 35, 0.95);
+            backdrop-filter: blur(20px);
+            border-left: 1px solid rgba(0, 255, 255, 0.3);
+            transition: right 0.3s ease;
+            z-index: 2000;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .cart-sidebar.open {
+            right: 0;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(0, 255, 255, 0.3);
+        }
+
+        .cart-title {
+            font-size: 1.5rem;
+            color: #00ffff;
+            text-shadow: 0 0 15px rgba(0, 255, 255, 0.8);
+        }
+
+        .close-cart {
+            background: none;
+            border: none;
+            color: #ff00ff;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .cart-items {
+            margin-bottom: 30px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(0, 255, 255, 0.1);
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            color: #a0c4ff;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .cart-item-price {
+            color: #00ff88;
+            font-size: 0.9rem;
+        }
+
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 10px 0;
+        }
+
+        .qty-btn {
+            background: rgba(0, 255, 255, 0.2);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            color: #00ffff;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .qty-btn:hover {
+            background: rgba(255, 0, 255, 0.3);
+            border-color: #ff00ff;
+            color: #ff00ff;
+        }
+
+        .quantity {
+            color: #fff;
+            font-weight: 600;
+            min-width: 30px;
+            text-align: center;
+        }
+
+        .remove-item {
+            background: rgba(255, 0, 100, 0.2);
+            border: 1px solid rgba(255, 0, 100, 0.3);
+            color: #ff0064;
+            padding: 5px 10px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+
+        .cart-total {
+            background: rgba(0, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(0, 255, 255, 0.3);
+        }
+
+        .total-label {
+            color: #a0c4ff;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        .total-amount {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #00ff88;
+            text-shadow: 0 0 20px rgba(0, 255, 136, 0.8);
+        }
+
+        .order-btn {
+            background: linear-gradient(45deg, #ff00ff, #00ffff);
+            border: none;
+            padding: 15px;
+            border-radius: 25px;
+            color: white;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 25px rgba(255, 0, 255, 0.3);
+        }
+
+        .order-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 35px rgba(0, 255, 255, 0.5);
+        }
+
+        .empty-cart {
+            text-align: center;
+            color: #8a9ba8;
+            padding: 40px 20px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .cart-sidebar {
+                width: 100%;
+                right: -100%;
+            }
+            
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+
+        /* Hidden sections */
+        .menu-section.hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <a class="logo" href="index.html">Le Puzzle</a>
+            <button class="cart-btn" onclick="toggleCart()">
+                🛒 Panier
+                <span class="cart-count" id="cartCount">0</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <nav class="category-nav">
+            <button class="category-btn active" onclick="showCategory('all')">Tout</button>
+            <button class="category-btn" onclick="showCategory('tapas')">Tapas</button>
+            <button class="category-btn" onclick="showCategory('entrees')">Nos Entrées</button>
+            <button class="category-btn" onclick="showCategory('viandes')">Viandes & Volailles</button>
+            <button class="category-btn" onclick="showCategory('poissons')">Nos Poissons</button>
+            <button class="category-btn" onclick="showCategory('pates')">Nos Pâtes</button>
+            <button class="category-btn" onclick="showCategory('whiskies')">Whiskies</button>
+            <button class="category-btn" onclick="showCategory('vodkas')">Vodkas</button>
+        </nav>
+
+        <!-- TAPAS -->
+        <section class="menu-section" data-category="tapas">
+            <h2 class="section-title">Tapas</h2>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <div class="item-header">
+                        <div class="item-name">Couponnette de poulet</div>
+                        <div class="item-price">50 DH</div>
+                    </div>
+                    <div class="item-description">Tendres morceaux de poulet marinés et grillés</div>
+                    <button class="add-to-cart" onclick="addToCart('Couponnette de poulet', 50)">Ajouter au panier</button>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-header">
+                        <div class="item-name">Anchois marinés</div>
+                        <div class="item-price">45 DH</div>
+                    </div>
+                    <div class="item-description">Anchois frais marinés aux herbes méditerranéennes</div>
+                    <button class="add-to-cart" onclick="addToCart('Anchois marinés', 45)">Ajouter au panier</button>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-header">
+                        <div class="item-name">Tortilla espagnole</div>
+                        <div class="item-price">50 DH</div>
+                    </div>
+                    <div class="item-description">Omelette traditionnelle aux pommes de terre</div>
+                    <button class="add-to-cart" onclick="addToCart('Tortilla espagnole', 50)">Ajouter au panier</button>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-header">
+                        <div class="item-name">Tortilla de gambas</div>
+                        <div class="item-price">60 DH</div>
+                    </div>
+                    <div class="item-description">Omelette aux crevettes fraîches</div>
+                    <button class="add-to-cart" onclick="addToCart('Tortilla de gambas', 60)">Ajouter au panier</button>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-header">
+                        <div class="item-name">Aubergines au miel</div>
+                        <div class="item-price">55 DH</div>
+                    </div>
+                    <div class="item-description">Aubergines grillées glacées au miel</div>
+                    <button class="add-to-cart" onclick="addToCart('Aubergines au miel', 55)">Ajouter au panier</button>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-header">
+                        <div class="item-name">Nems viande hachée</div>
+                        <div class="item-price">55 DH</div>
+                    </div>
+                    <div class="item-description">Rouleaux croustillants à la viande hachée</div>
+                    <button class="add-to-cart" onclick="addToCart('Nems viande hachée', 55)">Ajouter au panier</button>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-header">
+                        <div class="item-name">Nems de poulet mestala</div>
+                        <div class="item-price">60 DH</div>
+                    </div>
+                    <div class="item-description">Nems au poulet avec sauce spéciale</div>
+                    <button class="add-to-cart" onclick="addToCart('Nems de poulet mestala', 60)">Ajouter au panier</button>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-header">
+                        <div class="item-name">Briwates au fromage</div>
+                        <div class="item-price">55 DH</div>
+                    </div>
+                    <div class="item-description">Feuilletés croustillants au fromage</div>
+                    <button class="add-to-cart" onclick="addToCart('Briwates au fromage', 55)">Ajouter au panier</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ENTRÉES -->
+        <section class="menu-section" data-category="entrees">
+            <h2 class="section-title">Nos Entrées</h2>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <div class="item-header">
+                        <div class="item-name">Salade méditerranéenne façon niçoise</div>
+                        <div class="item-price">80 DH</div>
+                    </div>
+                    <div class="item-description">Salade fraîche aux légumes méditerranéens</div>
+                    <button class="add-to-cart" onclick="addToCart('Salade méditerranéenne façon niçoise', 80)">Ajouter au panier</button>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-header">
+                        <div class="item-name">Salade de fruits de mer à l'huile d'argan</div>
+                        <div class="item-price">90 DH</div>
+                    </div>
+                    <div class="item-description">Fruits de mer frais à l'huile d'argan</div>
+                    <button class="add-to-cart" onclick="addToCart('Salade de fruits de mer à l\'huile d\'argan', 90)">Ajouter au panier</button>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-header">
+                        <div class="item-name">Salade puzzle</div>
+                        <div class="item-price">90 DH</div>
+                    </div>
+                    <div class="item-description">Notre salade signature aux ingrédients variés</div>
+                    <button class="add-to-cart" onclick="addToCart('Salade puzzle', 90)">Ajouter au panier</button>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-header">
+                        <div class="item-name">Assortiment nems et briwates</div>
+                        <div class="item-price">100 DH</div>
+                    </div>
+                    <div class="item-description">Assortiment de nos spécialités croustillantes</div>
+                    <button class="add-to-cart" onclick="addToCart('Assortiment nems et briwates', 100)">Ajouter au panier</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIANDES ET VOLAILLES -->
+        <section class="menu-section" data-category="viandes">
+            <h2 class="section-title">Nos Viandes et Volailles</h2>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <div class="item-header">
+                        <div class="item-name">Médaillon de poulet épinards et champignons</div>
+                        <div class="item-price">120 DH</div>
+                    </div>
+                    <div class="item-description">Médaillon de poulet aux épinards frais et champignons</div>
+                    <button class="add-to-cart" onclick="addToCart('Médaillon de poulet épinards et champignons', 120)">Ajouter au panier</button>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-header">
+                        <div class="item-name">Suprême de poulet façon cordon bleu</div>
+                        <div class="item-price">105 DH</div>
+                    </div>
+                    <div class="item-description">Suprême de poulet farci jambon et fromage</div>
+                    <button class="add-to-cart" onclick="addToCart('Suprême de poulet façon cordon bleu', 105)">Ajouter au panier</button>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-header">
+                        <div class="item-name">Émincé de poulet aux champignons</div>
+                        <div class="item-price">90 DH</div>
+                    </div>
+                    <div class="item-description">Émincé de poulet sauté aux champignons</div>
+                    <button class="add-to-cart" onclick="addToCart('Émincé de poulet aux champignons', 90)">Ajouter au panier</button>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-header">
+                        <div class="item-name">Filet de bœuf au beurre meunière légumes de saison</div>
+                        <div class="item-price">140 DH</div>
+                    </div>
+                    <div class="item-description">Filet de bœuf grillé avec légumes frais</div>
+                    <button class="add-to-cart" onclick="addToCart('Filet de bœuf au beurre meunière légumes de saison', 140)">Ajouter au panier</button>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-header">
+                        <div class="item-name">Entrecôte façon châteaubriand</div>
+                        <div class="item-price">120 DH</div>
+                    </div>
+                    <div class="item-description">Entrecôte grillée accompagnée de sauce châteaubriand</div>
+                    <button class="add-to-cart" onclick="addToCart('Entrecôte façon châteaubriand', 120)">Ajouter au panier</button>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-header">
+                        <div class="item-name">Émincé de bœuf aux champignons</div>
+                        <div class="item-price">135 DH</div>
+                    </div>
+                    <div class="item-description">Émincé de bœuf sauté aux champignons frais</div>
+                    <button class="add-to-cart" onclick="addToCart('Émincé de bœuf aux champignons', 135)">Ajouter au panier</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- POISSONS -->
+        <section class="menu-section" data-category="poissons">
+            <h2 class="section-title">Nos Poissons</h2>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <div class="item-header">
+                        <div class="item-name">Gratin de fruits de mer</div>
+                        <div class="item-price">95 DH</div>
+                    </div>
+                    <div class="item-description">Gratin aux fruits de mer frais gratinés</div>
+                    <button class="add-to-cart" onclick="addToCart('Gratin de fruits de mer', 95)">Ajouter au panier</button>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-header">
+                        <div class="item-name">Friture mixte</div>
+                        <div class="item-price">120 DH</div>
+                    </div>
+                    <div class="item-description">Assortiment de poissons frits</div>
+                    <button class="add-to-cart" onclick="addToCart('Friture mixte', 120)">Ajouter au panier</button>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-header">
+                        <div class="item-name">Plancha mixte</div>
+                        <div class="item-price">130 DH</div>
+                    </div>
+                    <div class="item-description">Assortiment de poissons grillés à la plancha</div>
+                    <button class="add-to-cart" onclick="addToCart('Plancha mixte', 130)">Ajouter au panier</button>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-header">
+                        <div class="item-name">Crevette grise à la plancha au gros sel</div>
+                        <div class="item-price">110 DH</div>
+                    </div>
+                    <div class="item-description">Crevettes grises grillées au gros sel</div>
+                    <button class="add-to-cart" onclick="addToCart('Crevette grise à la plancha au gros sel', 110)">Ajouter au panier</button>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-header">
+                        <div class="item-name">Filet d'espadon grillé avec sa garniture</div>
+                        <div class="item-price">150 DH</div>
+                    </div>
+                    <div class="item-description">Filet d'espadon grillé avec légumes</div>
+                    <button class="add-to-cart" onclick="addToCart('Filet d\'espadon grillé avec sa garniture', 150)">Ajouter au panier</button>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-header">
+                        <div class="item-name">Filet de st-pierre à la plancha</div>
+                        <div class="item-price">150 DH</div>
+                    </div>
+                    <div class="item-description">Filet de st-pierre grillé à la plancha</div>
+                    <button class="add-to-cart" onclick="addToCart('Filet de st-pierre à la plancha', 150)">Ajouter au panier</button>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-header">
+                        <div class="item-name">Friture de calamars</div>
+                        <div class="item-price">95 DH</div>
+                    </div>
+                    <div class="item-description">Anneaux de calamars frits croustillants</div>
+                    <button class="add-to-cart" onclick="addToCart('Friture de calamars', 95)">Ajouter au panier</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- PÂTES -->
+        <section class="menu-section" data-category="pates">
+            <h2 class="section-title">Nos Pâtes</h2>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <div class="item-header">
+                        <div class="item-name">Penne gambas aux petits légumes</div>
+                        <div class="item-price">120 DH</div>
+                    </div>
+                    <div class="item-description">Penne aux crevettes et petits légumes</div>
+                    <button class="add-to-cart" onclick="addToCart('Penne gambas aux petits légumes', 120)">Ajouter au panier</button>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-header">
+                        <div class="item-name">Spaghetti bolognaise</div>
+                        <div class="item-price">100 DH</div>
+                    </div>
+                    <div class="item-description">Spaghetti à la sauce bolognaise traditionnelle</div>
+                    <button class="add-to-cart" onclick="addToCart('Spaghetti bolognaise', 100)">Ajouter au panier</button>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-header">
+                        <div class="item-name">Tagliatelle aux gambas</div>
+                        <div class="item-price">120 DH</div>
+                    </div>
+                    <div class="item-description">Tagliatelle fraîches aux crevettes</div>
+                    <button class="add-to-cart" onclick="addToCart('Tagliatelle aux gambas', 120)">Ajouter au panier</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- WHISKIES -->
+        <section class="menu-section" data-category="whiskies">
+            <h2 class="section-title">Whiskies</h2>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <div class="item-header">
+                        <div class="item-name">Bushmill's</div>
+                        <div class="item-price">60 DH <span style="font-size: 0.8em; color: #8a9ba8;">/ 1100 DH bouteille</span></div>
+                    </div>
+                    <div class="item-description">Whisky irlandais single malt</div>
+                    <button class="add-to-cart" onclick="addToCart('Bushmill\'s (verre)', 60)">Ajouter au panier</button>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-header">
+                        <div class="item-name">Red Label</div>
+                        <div class="item-price">85 DH <span style="font-size: 0.8em; color: #8a9ba8;">/ 1300 DH bouteille</span></div>
+                    </div>
+                    <div class="item-description">Johnnie Walker Red Label</div>
+                    <button class="add-to-cart" onclick="addToCart('Red Label (verre)', 85)">Ajouter au panier</button>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-header">
+                        <div class="item-name">Black Label</div>
+                        <div class="item-price">60 DH</div>
+                    </div>
+                    <div class="item-description">Johnnie Walker Black Label</div>
+                    <button class="add-to-cart" onclick="addToCart('Black Label (verre)', 60)">Ajouter au panier</button>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-header">
+                        <div class="item-name">J&B</div>
+                        <div class="item-price">60 DH <span style="font-size: 0.8em; color: #8a9ba8;">/ 1300 DH bouteille</span></div>
+                    </div>
+                    <div class="item-description">Whisky écossais blend</div>
+                    <button class="add-to-cart" onclick="addToCart('J&B (verre)', 60)">Ajouter au panier</button>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-header">
+                        <div class="item-name">Ballantine's</div>
+                        <div class="item-price">85 DH <span style="font-size: 0.8em; color: #8a9ba8;">/ 1300 DH bouteille</span></div>
+                    </div>
+                    <div class="item-description">Whisky écossais blend premium</div>
+                    <button class="add-to-cart" onclick="addToCart('Ballantine\'s (verre)', 85)">Ajouter au panier</button>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-header">
+                        <div class="item-name">Chivas 12 ans</div>
+                        <div class="item-price">85 DH <span style="font-size: 0.8em; color: #8a9ba8;">/ 1800 DH bouteille</span></div>
+                    </div>
+                    <div class="item-description">Whisky écossais blend 12 ans d'âge</div>
+                    <button class="add-to-cart" onclick="addToCart('Chivas 12 ans (verre)', 85)">Ajouter au panier</button>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-header">
+                        <div class="item-name">Dimple</div>
+                        <div class="item-price">85 DH <span style="font-size: 0.8em; color: #8a9ba8;">/ 1300 DH bouteille</span></div>
+                    </div>
+                    <div class="item-description">Whisky écossais blend deluxe</div>
+                    <button class="add-to-cart" onclick="addToCart('Dimple (verre)', 85)">Ajouter au panier</button>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-header">
+                        <div class="item-name">Jack Daniel's</div>
+                        <div class="item-price">85 DH <span style="font-size: 0.8em; color: #8a9ba8;">/ 1300 DH bouteille</span></div>
+                    </div>
+                    <div class="item-description">Whiskey Tennessee sour mash</div>
+                    <button class="add-to-cart" onclick="addToCart('Jack Daniel\'s (verre)', 85)">Ajouter au panier</button>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-header">
+                        <div class="item-name">Jack Daniel's Honey</div>
+                        <div class="item-price">100 DH <span style="font-size: 0.8em; color: #8a9ba8;">/ 1800 DH bouteille</span></div>
+                    </div>
+                    <div class="item-description">Whiskey au miel Tennessee</div>
+                    <button class="add-to-cart" onclick="addToCart('Jack Daniel\'s Honey (verre)', 100)">Ajouter au panier</button>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-header">
+                        <div class="item-name">Double Black</div>
+                        <div class="item-price">500 DH</div>
+                    </div>
+                    <div class="item-description">Johnnie Walker Double Black</div>
+                    <button class="add-to-cart" onclick="addToCart('Double Black', 500)">Ajouter au panier</button>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-header">
+                        <div class="item-name">Blue Label</div>
+                        <div class="item-price">-</div>
+                    </div>
+                    <div class="item-description">Johnnie Walker Blue Label - Prix sur demande</div>
+                    <button class="add-to-cart" onclick="alert('Veuillez demander le prix au serveur')">Prix sur demande</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- VODKAS -->
+        <section class="menu-section" data-category="vodkas">
+            <h2 class="section-title">Vodkas</h2>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <div class="item-header">
+                        <div class="item-name">Moskovskaya</div>
+                        <div class="item-price">60 DH <span style="font-size: 0.8em; color: #8a9ba8;">/ 1000 DH bouteille</span></div>
+                    </div>
+                    <div class="item-description">Vodka russe premium</div>
+                    <button class="add-to-cart" onclick="addToCart('Moskovskaya (verre)', 60)">Ajouter au panier</button>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-header">
+                        <div class="item-name">Stolichnaya</div>
+                        <div class="item-price">60 DH <span style="font-size: 0.8em; color: #8a9ba8;">/ 1000 DH bouteille</span></div>
+                    </div>
+                    <div class="item-description">Vodka russe authentique</div>
+                    <button class="add-to-cart" onclick="addToCart('Stolichnaya (verre)', 60)">Ajouter au panier</button>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-header">
+                        <div class="item-name">Absolut Bleu</div>
+                        <div class="item-price">60 DH <span style="font-size: 0.8em; color: #8a9ba8;">/ 1000 DH bouteille</span></div>
+                    </div>
+                    <div class="item-description">Vodka suédoise classique</div>
+                    <button class="add-to-cart" onclick="addToCart('Absolut Bleu (verre)', 60)">Ajouter au panier</button>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-header">
+                        <div class="item-name">Absolut Citron, Mandarine</div>
+                        <div class="item-price">70 DH <span style="font-size: 0.8em; color: #8a9ba8;">/ 1200 DH bouteille</span></div>
+                    </div>
+                    <div class="item-description">Vodka aromatisée aux agrumes</div>
+                    <button class="add-to-cart" onclick="addToCart('Absolut Citron/Mandarine (verre)', 70)">Ajouter au panier</button>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-header">
+                        <div class="item-name">Grey Goose</div>
+                        <div class="item-price">85 DH <span style="font-size: 0.8em; color: #8a9ba8;">/ 1400 DH bouteille</span></div>
+                    </div>
+                    <div class="item-description">Vodka française ultra premium</div>
+                    <button class="add-to-cart" onclick="addToCart('Grey Goose (verre)', 85)">Ajouter au panier</button>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-header">
+                        <div class="item-name">Belvedere</div>
+                        <div class="item-price">85 DH <span style="font-size: 0.8em; color: #8a9ba8;">/ 1400 DH bouteille</span></div>
+                    </div>
+                    <div class="item-description">Vodka polonaise luxury</div>
+                    <button class="add-to-cart" onclick="addToCart('Belvedere (verre)', 85)">Ajouter au panier</button>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-header">
+                        <div class="item-name">Elite By Stoli</div>
+                        <div class="item-price">100 DH <span style="font-size: 0.8em; color: #8a9ba8;">/ 1800 DH bouteille</span></div>
+                    </div>
+                    <div class="item-description">Vodka russe ultra premium</div>
+                    <button class="add-to-cart" onclick="addToCart('Elite By Stoli (verre)', 100)">Ajouter au panier</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3 class="cart-title">Votre Commande</h3>
+            <button class="close-cart" onclick="toggleCart()">✕</button>
+        </div>
+        
+        <div class="cart-items" id="cartItems">
+            <div class="empty-cart">
+                <p>Votre panier est vide</p>
+                <p>Ajoutez des articles pour commencer</p>
+            </div>
+        </div>
+        
+        <div class="cart-total">
+            <div class="total-label">Total:</div>
+            <div class="total-amount" id="totalAmount">0 DH</div>
+        </div>
+        
+        <button class="order-btn" onclick="placeOrder()">Confirmer la commande</button>
+    </div>
+
+    <script>
+        let cart = [];
+        let total = 0;
+
+        function showCategory(category) {
+            // Update active button
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            // Show/hide sections
+            document.querySelectorAll('.menu-section').forEach(section => {
+                if (category === 'all' || section.dataset.category === category) {
+                    section.classList.remove('hidden');
+                } else {
+                    section.classList.add('hidden');
+                }
+            });
+        }
+
+        function addToCart(name, price) {
+            const existingItem = cart.find(item => item.name === name);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    name: name,
+                    price: price,
+                    quantity: 1
+                });
+            }
+            
+            updateCartDisplay();
+            
+            // Visual feedback
+            event.target.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                event.target.style.transform = 'scale(1)';
+            }, 150);
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartDisplay();
+        }
+
+        function updateQuantity(index, change) {
+            cart[index].quantity += change;
+            if (cart[index].quantity <= 0) {
+                removeFromCart(index);
+            } else {
+                updateCartDisplay();
+            }
+        }
+
+        function updateCartDisplay() {
+            const cartItems = document.getElementById('cartItems');
+            const cartCount = document.getElementById('cartCount');
+            const totalAmount = document.getElementById('totalAmount');
+            
+            // Update cart count
+            const itemCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCount.textContent = itemCount;
+            
+            // Calculate total
+            total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            totalAmount.textContent = total + ' DH';
+            
+            // Update cart items display
+            if (cart.length === 0) {
+                cartItems.innerHTML = `
+                    <div class="empty-cart">
+                        <p>Votre panier est vide</p>
+                        <p>Ajoutez des articles pour commencer</p>
+                    </div>
+                `;
+            } else {
+                cartItems.innerHTML = cart.map((item, index) => `
+                    <div class="cart-item">
+                        <div class="cart-item-info">
+                            <div class="cart-item-name">${item.name}</div>
+                            <div class="cart-item-price">${item.price} DH</div>
+                            <div class="quantity-controls">
+                                <button class="qty-btn" onclick="updateQuantity(${index}, -1)">-</button>
+                                <span class="quantity">${item.quantity}</span>
+                                <button class="qty-btn" onclick="updateQuantity(${index}, 1)">+</button>
+                                <button class="remove-item" onclick="removeFromCart(${index})">Supprimer</button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function toggleCart() {
+            const cartSidebar = document.getElementById('cartSidebar');
+            cartSidebar.classList.toggle('open');
+        }
+
+        function placeOrder() {
+            if (cart.length === 0) {
+                alert('Votre panier est vide!');
+                return;
+            }
+            
+            const orderSummary = cart.map(item => 
+                `${item.quantity}x ${item.name} - ${item.price * item.quantity} DH`
+            ).join('\n');
+            
+            const message = `Nouvelle commande Le Puzzle:\n\n${orderSummary}\n\nTotal: ${total} DH\n\nMerci de préparer cette commande.`;
+            
+            // You can replace this with actual order processing
+            alert(`Commande envoyée!\n\n${message}`);
+            
+            // Clear cart
+            cart = [];
+            updateCartDisplay();
+            toggleCart();
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCartDisplay();
+        });
+
+        // Close cart when clicking outside
+        document.addEventListener('click', function(event) {
+            const cartSidebar = document.getElementById('cartSidebar');
+            const cartBtn = document.querySelector('.cart-btn');
+            
+            if (!cartSidebar.contains(event.target) && !cartBtn.contains(event.target) && cartSidebar.classList.contains('open')) {
+                toggleCart();
+            }
+        });
+    </script>
+</body>
+</html>
